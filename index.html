@@ -75,7 +75,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:760px){.st,.nav a+a{display:none}.logo{font-size:24px}.top{padding:12px}.top .talk{padding-left:14px;gap:8px}.top .talk i{width:30px;height:30px}}
 </style>
 <header class="top">
-  <nav class="nav" aria-label="Main"><a href="#work" data-go>Work</a><a href="#archive" data-go>Portfolio</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#work" data-go>Work</a><a href="#archive" data-go>Portfolio</a><a href="#reviews" class="rvb" data-rev aria-label="Reviews"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.4l6.6-.8z"/></svg><span>Reviews</span></a></nav>
   <a class="logo" href="#top" data-go>ehtisham</a>
   <div class="tr"><span class="st">Lahore, Pakistan<br>Open for new projects</span><button class="talk" data-talk>Let's Talk <i><svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3H11V9"/></svg></i></button></div>
 </header>
@@ -421,7 +421,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
     <div><h2>Okay, that's enough<br>scrolling</h2><button class="talk" data-talk>Let's Talk <i><svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3H11V9"/></svg></i></button>
       <span class="k">Email me</span><a class="l" href="mailto:ashcreativewave@gmail.com">ashcreativewave@gmail.com</a>
       <div class="cp">© <span id="yr">2026</span> Ehtisham Sajid</div></div>
-    <div><span class="k">Main menu</span><a class="l" href="#work" data-go>Designs</a><a class="l" href="#archive" data-go>Portfolio</a><a class="l" href="#services" data-go>Services</a><a class="l" href="#faq" data-go>FAQ</a>
+    <div><span class="k">Main menu</span><a class="l" href="#work" data-go>Designs</a><a class="l" href="#archive" data-go>Portfolio</a><a class="l" href="#services" data-go>Services</a><a class="l" href="#faq" data-go>FAQ</a><a class="l" href="#reviews" data-rev>Reviews</a>
       <span class="k">Cut by hand.</span><span class="tx">Well, digitally</span></div>
     <div><span class="k">Socials</span><a class="l" href="https://www.instagram.com/iamrjnawab" target="_blank" rel="noopener">Instagram ↗</a><a class="l" href="https://www.facebook.com/iamrjnawab" target="_blank" rel="noopener">Facebook ↗</a><a class="l" href="https://www.linkedin.com/in/ehtisham-sajid-791273377" target="_blank" rel="noopener">LinkedIn ↗</a><a class="l" href="https://wa.me/923224238327" target="_blank" rel="noopener">WhatsApp ↗</a>
       <span class="k">Based in</span><span class="tx">Lahore, Pakistan</span></div>
@@ -489,6 +489,77 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:860px){.ovg{grid-template-columns:1fr;min-height:0;padding:2vh 20px 0;gap:22px}.oc{padding-top:0}.obadge{display:none}
  #stage{position:relative;inset:auto;height:62svh;flex:none;margin-top:4vh}.stg{overflow:visible;--mh:min(56svh,118vw);--hx:44%}.thint{left:16px;bottom:14%}}
 @media (prefers-reduced-motion:reduce){.rays,.glow,.sparks i,.obadge>svg{animation:none}}
+
+/* ===== REVIEWS OVERLAY (opens like Let's Talk) ===== */
+.nav .rvb{display:inline-flex;align-items:center;gap:7px}
+.nav .rvb svg{width:14px;height:14px;fill:var(--or);transition:transform .5s var(--ease)}
+.nav .rvb:hover svg{transform:rotate(72deg) scale(1.15);fill:var(--paper)}
+@media(max-width:760px){.nav a.rvb{display:inline-flex;width:38px;height:38px;padding:0;justify-content:center}.nav .rvb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.nav .rvb svg{width:17px;height:17px}}
+.rvo{position:fixed;inset:0;z-index:121;background:var(--peach);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;visibility:hidden;
+ clip-path:circle(0% at var(--cx,120px) var(--cy,38px));transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s}
+.rvo.open{clip-path:circle(150% at var(--cx,120px) var(--cy,38px));visibility:visible;transition-delay:0s}
+.rvo .ovt{position:relative;z-index:5}
+.rvo .ovt .logo{color:var(--or)}
+.rvo .cls{background:var(--ink);color:var(--paper)}
+.rvg{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:2vw;padding:0 0 0 6vw;align-items:center}
+.rvo h2{margin:0;font:900 clamp(56px,7.6vw,124px)/.84 var(--d);text-transform:uppercase;color:var(--or)}
+.rvo h2 .ln{display:block;overflow:hidden}.rvo h2 .ln>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.rvo h2 .ln:nth-child(even){padding-left:.45em}
+.rvo.open h2 .ln>span{transform:none}
+.rvo.open h2 .ln:nth-child(1)>span{transition-delay:.3s}.rvo.open h2 .ln:nth-child(2)>span{transition-delay:.38s}.rvo.open h2 .ln:nth-child(3)>span{transition-delay:.46s}.rvo.open h2 .ln:nth-child(4)>span{transition-delay:.54s}
+.rvo .sub{font:700 clamp(20px,2vw,30px)/1.1 var(--g);margin:18px 0 0 .4em;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .6s .7s,transform .8s var(--ease) .7s}
+.rvo.open .sub{opacity:1;transform:none}
+.rvact{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0 .4em;opacity:0;transition:opacity .6s .85s}
+.rvo.open .rvact{opacity:1}
+.rvact a,.rvact button{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:8px 8px 8px 20px;font:600 15px/1 var(--b);background:var(--ink);color:var(--paper);transition:transform .4s var(--ease)}
+.rvact a:hover,.rvact button:hover{transform:translateY(-3px)}
+.rvact i{width:34px;height:34px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+.rvact i svg{width:12px;height:12px;stroke:var(--paper);stroke-width:2;fill:none}
+.rvact .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8px 20px}
+.rvnote{display:inline-block;margin:22px 0 0 .4em;padding:7px 12px;border:1.5px dashed rgba(13,13,13,.45);border-radius:99px;font:600 12px/1 var(--b);color:rgba(13,13,13,.7)}
+/* marquee columns */
+.rvc{position:relative;height:100%;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:26px;padding:0 3vw 0 8px;overflow:hidden;
+ -webkit-mask:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(transparent,#000 10%,#000 90%,transparent);
+ opacity:0;transform:translateY(70px);transition:opacity .8s ease .45s,transform 1.2s var(--ease) .45s}
+.rvo.open .rvc{opacity:1;transform:none}
+.rcol{animation:rvup var(--d,70s) linear infinite;will-change:transform}
+.rcol.dn{animation-name:rvdn}
+.rvc:hover .rcol,.rvo:not(.open) .rcol{animation-play-state:paused}
+@keyframes rvup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes rvdn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+/* the card */
+.rc{position:relative;margin:58px 0 0;padding:28px 30px 28px 134px;min-height:158px;border-radius:54px;background:#fff;rotate:var(--rt,0deg);
+ box-shadow:0 36px 50px -34px rgba(176,54,0,.38),0 0 0 1px rgba(176,54,0,.04);transition:transform .55s var(--ease),box-shadow .4s;cursor:pointer}
+.rc:hover{transform:translateY(-6px) scale(1.025);box-shadow:0 44px 60px -34px rgba(176,54,0,.5)}
+.rav{position:absolute;left:20px;top:-36px;width:98px;height:98px;border-radius:50%;background:var(--bg);border:5px solid #fff;box-shadow:0 14px 22px -12px rgba(60,20,0,.35);overflow:hidden}
+.rav svg{width:100%;height:100%;display:block}
+.rav .cr{transform-origin:50px 100px;transform-box:view-box;animation:crbob 3.4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.rc:hover .rav .cr{animation:crhop .7s var(--ease)}
+.rav .ey{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--bl,0s)}
+@keyframes crbob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px) scaleY(.985)}}
+@keyframes crhop{0%{transform:translateY(0)}30%{transform:translateY(5px) scale(1.06,.9)}60%{transform:translateY(-12px) scale(.95,1.06)}100%{transform:translateY(0)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+.rst{position:absolute;left:18px;top:74px;width:104px;text-align:center}
+.rst .ss{display:flex;justify-content:center;gap:2px}
+.rst svg{width:17px;height:17px;fill:#FFB800;stroke:#C98500;stroke-width:1}
+.rst .ss.empty svg{fill:none;stroke:#D8C4B8;stroke-width:1.6}
+.rst b{display:block;margin-top:6px;font:600 19px/1 var(--b)}
+.rst .ss svg{transform:scale(0);transition:transform .5s var(--ease)}
+.rvo.open .rst .ss svg{transform:none}
+.rst .ss svg:nth-child(2){transition-delay:.06s}.rst .ss svg:nth-child(3){transition-delay:.12s}.rst .ss svg:nth-child(4){transition-delay:.18s}.rst .ss svg:nth-child(5){transition-delay:.24s}
+.rc h4{margin:0 0 7px;font:700 clamp(19px,1.6vw,23px)/1.1 var(--g);color:#22140c}
+.rc p{margin:0;font:400 clamp(15px,1.15vw,16.5px)/1.45 var(--b);color:#3b2b22}
+.rc small{display:block;margin-top:10px;font:500 12.5px/1.2 var(--b);color:#8a6f62}
+.rc .smp{position:absolute;right:26px;top:-11px;padding:5px 10px;border-radius:99px;background:var(--ink);color:var(--paper);font:600 10.5px/1 var(--b);letter-spacing:.06em;text-transform:uppercase}
+.rc.placeholder p{color:#9a8378;font-style:italic}
+/* floating dots like the reference */
+.rvd{position:absolute;border-radius:50%;z-index:1;pointer-events:none;animation:rvf var(--t,9s) ease-in-out infinite}
+@keyframes rvf{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--x,10px),var(--y,-20px))}}
+.rvo:not(.open) .rvd,.rvo:not(.open) .rav *{animation-play-state:paused}
+.hrt{position:fixed;z-index:130;pointer-events:none;font-size:18px;color:var(--or)}
+@media(max-width:860px){.rvo{overflow-y:auto}.rvg{display:block;padding:0 0 20px}.rvg>div:first-child{padding:2vh 20px 0}.rvc{--cols:1;height:66svh;margin-top:18px;padding:0 18px}
+ .rc{padding:24px 20px 22px 112px;border-radius:40px;margin-top:52px;min-height:140px}.rav{width:82px;height:82px;left:16px;top:-30px}.rst{left:12px;top:62px;width:92px}.rst svg{width:14px;height:14px}.rst b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.rcol,.rav *,.rvd{animation:none!important}}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Contact">
   <div class="ovt"><span class="logo">ehtisham</span><button class="cls" id="cls"><svg viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10"/></svg>Close</button></div>
@@ -506,6 +577,26 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<!-- REVIEWS OVERLAY -->
+<div class="rvo" id="rvo" role="dialog" aria-modal="true" aria-label="Client reviews">
+  <div class="ovt"><span class="logo">ehtisham</span><button class="cls" id="rcls"><svg viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10"/></svg>Close</button></div>
+  <span class="rvd" style="width:14px;height:14px;background:#4F6BFF;right:6%;top:16%;--t:8s;--x:-14px;--y:18px"></span>
+  <span class="rvd" style="width:30px;height:30px;background:#7E8BFF;left:4%;top:58%;--t:11s;--x:16px;--y:-22px"></span>
+  <span class="rvd" style="width:18px;height:18px;background:#E64BD8;right:12%;bottom:9%;--t:9s;--x:-10px;--y:-16px"></span>
+  <span class="rvd" style="width:12px;height:12px;background:var(--or);left:40%;top:12%;--t:7s;--x:12px;--y:14px"></span>
+  <span class="rvd" style="width:22px;height:22px;background:#FFC93C;left:30%;bottom:14%;--t:10s;--x:-12px;--y:-20px"></span>
+  <div class="rvg">
+    <div>
+      <h2><span class="ln"><span>Kind</span></span><span class="ln"><span>words</span></span><span class="ln"><span>from</span></span><span class="ln"><span>clients</span></span></h2>
+      <p class="sub">the nice part of my inbox</p>
+      <div class="rvact"><button type="button" id="rvtalk">Let's Talk <i><svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3H11V9"/></svg></i></button><a class="ghost" href="https://wa.me/923224238327?text=Hi%20Ehtisham%2C%20here%27s%20my%20review%3A%20" target="_blank" rel="noopener">Worked with me? Leave a review</a></div>
+      <span class="rvnote" id="rvnote">Example reviews · real ones coming soon</span>
+    </div>
+    <div class="rvc" id="rvc" aria-label="Reviews"></div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
@@ -804,8 +895,54 @@ function closeOv(){ov.classList.remove('open');lenis&&lenis.start();lastFocus&&l
 $$('[data-talk]').forEach(b=>b.addEventListener('click',openOv));$('#cls').addEventListener('click',closeOv);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeOv()});
 
+
+/* ===== reviews overlay =====
+   REAL REVIEWS GO HERE. Each one: {name:'', role:'Role, Company', country:'', rating:5, text:''}
+   Until the list has 16, empty slots show as clearly-marked sample cards. */
+const REVIEWS=[{"name": "Hamza Malik", "country": "Pakistan", "rating": 5, "text": "Ehtisham turned our raw talking-head footage into a clean, engaging reel. The pacing and captions were on point.", "example": true}, {"name": "Ayesha Khan", "country": "Pakistan", "rating": 5, "text": "Really liked the short-form edits. The cuts feel natural, and the motion graphics support the message instead of distracting from it.", "example": true}, {"name": "Bilal Ahmed", "country": "Pakistan", "rating": 4, "text": "Good communication and a solid edit. A couple of small revisions were needed, but the final video worked well for our page.", "example": true}, {"name": "Sana Iqbal", "country": "Pakistan", "rating": 5, "text": "The reels came out polished and consistent. I especially appreciated the attention to the opening hook and subtitles.", "example": true}, {"name": "Usman Raza", "country": "Pakistan", "rating": 5, "text": "Great work on our explainer video. The animated elements made the information much easier to follow.", "example": true}, {"name": "Zainab Sheikh", "country": "Pakistan", "rating": 4, "text": "Professional editing and delivered in the format we needed. Would have liked one revision a little faster, but overall happy.", "example": true}, {"name": "Daniel Brooks", "country": "United States", "rating": 5, "text": "Ehtisham did a great job shaping our talking-head clips into concise social videos. The pacing feels sharp without being over-edited.", "example": true}, {"name": "Emily Carter", "country": "United States", "rating": 5, "text": "The motion graphics were clean and purposeful, and the final videos felt consistent with our brand. Easy process from start to finish.", "example": true}, {"name": "Michael Turner", "country": "United States", "rating": 4, "text": "Good editor with a strong eye for timing. The first version needed a few tweaks, but he handled the feedback well.", "example": true}, {"name": "Olivia Bennett", "country": "United Kingdom", "rating": 5, "text": "Loved the short-form content. Clear captions, smooth transitions and a strong sense of rhythm throughout.", "example": true}, {"name": "Liam Wilson", "country": "Canada", "rating": 5, "text": "Our product clips look much more professional now. Ehtisham understood the brief and kept the edits focused.", "example": true}, {"name": "Sofia Martinez", "country": "Spain", "rating": 4, "text": "The animated titles and graphic details were nicely done. Communication was straightforward and the result matched the reference well.", "example": true}, {"name": "Arjun Mehta", "country": "India", "rating": 5, "text": "Very good work on the reels. The storytelling and cuts kept the videos moving, while the graphics stayed simple.", "example": true}, {"name": "Priya Nair", "country": "India", "rating": 5, "text": "We needed several talking-head edits for social media, and the delivery was consistent across all of them. Happy with the result.", "example": true}, {"name": "Noah Fischer", "country": "Germany", "rating": 4, "text": "The edit was clean and delivered in the requested aspect ratios. A few details took an extra round, but the final version was good.", "example": true}, {"name": "Chloe Martin", "country": "France", "rating": 5, "text": "The motion design gave our video a more polished feel. I liked that the graphics were subtle and easy to read.", "example": true}, {"name": "Omar Farooq", "country": "Pakistan", "rating": 5, "text": "Strong editing for our Instagram reels. The captions are readable and the cuts keep the content engaging.", "example": true}, {"name": "Mariam Hussain", "country": "Pakistan", "rating": 4, "text": "Nice work overall. The final video looked professional, and the revisions were handled without any fuss.", "example": true}, {"name": "Jack Thompson", "country": "Australia", "rating": 5, "text": "Ehtisham helped turn a long recording into several usable short clips. Good pacing and thoughtful framing.", "example": true}, {"name": "Fatima Noor", "country": "Pakistan", "rating": 5, "text": "From the hook to the final animation, everything felt well put together. I would happily consider working together again.", "example": true}];
+const RV_SLOTS=16;
+const RV_COL=[['#FFD2BF','#FF5400'],['#FFC93C','#2A2522'],['#E9C6FF','#9B4DCA'],['#BFE8D9','#1F9D74'],['#C8D3FF','#4F6BFF'],['#FF9C9C','#FFF1E6'],['#2A2522','#FFB37A'],['#FFE6A6','#F06AA8']];
+const RV_PH=['[Client review goes here: what we made together and how it landed.]','[Short review, one line.]','[A longer review fits too. Two or three lines about the edit, the turnaround and the results the client saw after posting.]','[Client review goes here.]','[What the client said after the first cut went live.]','[Review text, in the client’s own words.]'];
+function critter(k,body){const ey=(x,y,r=6.5)=>`<g class="ey"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/><circle class="pp" cx="${x}" cy="${y}" r="${r*.46}" fill="#1a1a1a"/></g>`,
+ sm=(y)=>`<path d="M44 ${y}q6 5 12 0" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round"/>`,bl=(y)=>`<circle cx="34" cy="${y}" r="4" fill="#FF7A7A" opacity=".55"/><circle cx="66" cy="${y}" r="4" fill="#FF7A7A" opacity=".55"/>`,S='stroke="#1a1a1a" stroke-width="3"';
+ const parts=[
+  ()=>`<path d="M18 104C16 62 30 36 50 36s34 26 32 68z" fill="${body}" ${S}/>${ey(41,60)}${ey(59,60)}${sm(71)}${bl(69)}`,
+  ()=>`<circle cx="50" cy="70" r="28" fill="${body}" ${S}/><path d="M24 58c0-22 52-22 52 0z" fill="#1a1a1a"/><path d="M20 58h44" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="36" r="4" fill="#1a1a1a"/>${ey(41,70)}${ey(59,70)}${sm(80)}`,
+  ()=>`<rect x="28" y="30" width="44" height="80" rx="22" fill="${body}" ${S}/><path d="M34 46c4-10 28-10 32 0" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>${ey(50,62,10)}${sm(80)}`,
+  ()=>`<path d="M50 22v12" ${S}/><circle cx="50" cy="20" r="5" fill="#FF5400" ${S}/><rect x="25" y="36" width="50" height="46" rx="12" fill="${body}" ${S}/><rect x="30" y="84" width="40" height="30" rx="8" fill="${body}" ${S}/>${ey(40,56)}${ey(60,56)}<path d="M42 70h16" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>`,
+  ()=>`<path d="M27 52l4-20 13 12M73 52l-4-20-13 12" fill="${body}" ${S} stroke-linejoin="round"/><circle cx="50" cy="70" r="27" fill="${body}" ${S}/>${ey(41,66)}${ey(59,66)}<path d="M47 76l3 3 3-3" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>${bl(76)}`];
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="cr">${parts[k%parts.length]()}</g></svg>`}
+function rvCard(r,i){const ph=!r,[bg,body]=RV_COL[i%RV_COL.length],rating=ph?0:(r.rating||5),
+ stars=`<div class="ss${ph?' empty':''}">${Array.from({length:5},(_,k)=>`<svg viewBox="0 0 24 24" style="opacity:${!ph&&k>=Math.round(rating)?.25:1}"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.4l6.6-.8z"/></svg>`).join('')}</div>`;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<article class="rc${ph?' placeholder':''}" style="--bg:${bg};--rt:${((i*37)%5-2)*.5}deg">
+  <div class="rav" style="--dl:${-(i*0.43)%3}s;--bl:${-(i*1.7)%5}s">${critter(i,body)}</div>
+  <div class="rst">${stars}<b>${ph?'–.–':rating.toFixed(1)}</b></div>
+  <h4>${ph?'Client name':esc(r.name)}</h4><p>${ph?RV_PH[i%RV_PH.length]:'“'+esc(r.text)+'”'}</p>
+  <small>${ph?'Role, Company · Country':esc([r.role,r.country].filter(Boolean).join(' · '))}</small>${ph?'<span class="smp">Sample</span>':r.example?'<span class="smp">Example</span>':''}</article>`}
+const rvo=$('#rvo'),rvc=$('#rvc');let rvCols=0;
+function buildRv(){const cols=innerWidth<=860?1:2;if(cols===rvCols)return;rvCols=cols;rvc.style.setProperty('--cols',cols);
+ const list=Array.from({length:Math.max(RV_SLOTS,REVIEWS.length)},(_,i)=>REVIEWS[i]||null);
+ const groups=Array.from({length:cols},()=>[]);list.forEach((r,i)=>groups[i%cols].push(rvCard(r,i)));
+ rvc.innerHTML=groups.map((g,c)=>`<div class="rcol${c%2?' dn':''}" style="--d:${cols===1?110:68+c*10}s">${g.join('')}${g.join('').replace(/<article /g,'<article aria-hidden="true" ')}</div>`).join('');
+ $('#rvnote').hidden=REVIEWS.filter(r=>!r.example).length>=RV_SLOTS}
+buildRv();addEventListener('resize',()=>{clearTimeout(buildRv.t);buildRv.t=setTimeout(buildRv,200)});
+function openRv(e){e&&e.preventDefault&&e.preventDefault();const t=e&&e.currentTarget,b=t&&t.getBoundingClientRect?t.getBoundingClientRect():null;
+ if(b){rvo.style.setProperty('--cx',(b.left+b.width/2)+'px');rvo.style.setProperty('--cy',(b.top+b.height/2)+'px')}
+ lastFocus=t;rvo.classList.add('open');lenis&&lenis.stop();setTimeout(()=>$('#rcls').focus(),50)}
+function closeRv(){rvo.classList.remove('open');lenis&&lenis.start();lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$$('[data-rev]').forEach(b=>b.addEventListener('click',openRv));$('#rcls').addEventListener('click',closeRv);
+$('#rvtalk').addEventListener('click',()=>{closeRv();setTimeout(()=>openOv({currentTarget:$('.top [data-talk]')}),450)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rvo.classList.contains('open'))closeRv()});
+/* avatars watch the cursor; a click on a card pops a few hearts */
+{let mx=-1,my=-1,raf=0;rvo.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;
+  rvo.querySelectorAll('.rav').forEach(a=>{const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const cx=r.left+r.width/2,cy=r.top+r.height*.6,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/220)*2.6;
+   a.querySelectorAll('.pp').forEach(p=>p.setAttribute('transform',`translate(${(dx/d*k).toFixed(2)} ${(dy/d*k).toFixed(2)})`))})})});
+ rvc.addEventListener('click',e=>{const c=e.target.closest('.rc');if(!c||RM)return;for(let k=0;k<7;k++){const h=document.createElement('span');h.className='hrt';h.textContent='♥';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);
+  const a=(-90+(k-3)*24)*Math.PI/180,dist=60+Math.random()*50;h.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist}px)) scale(${.8+Math.random()*.6})`,opacity:0}],{duration:900+Math.random()*300,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>h.remove()}})}
+
 /* header hides on the way down, returns on the way up */
-const top=$('.top');let py=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('hide',y>py&&y>140&&!ov.classList.contains('open'));py=y},{passive:true});
+const top=$('.top');let py=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('hide',y>py&&y>140&&!ov.classList.contains('open')&&!rvo.classList.contains('open'));py=y},{passive:true});
 
 /* anchors */
 $$('[data-go]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href'),t=$(h);if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:h==='#top'?0:-70,duration:1.8}):t.scrollIntoView({behavior:RM?'auto':'smooth'})}));
