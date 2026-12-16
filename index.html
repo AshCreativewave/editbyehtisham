@@ -1036,6 +1036,9 @@ function put(t,x,y){t.style.left=Math.round(x)+'px';t.style.top=Math.round(y)+'p
 const hit=(a,b)=>a.x<b.x+b.w+6&&a.x+a.w+6>b.x&&a.y<b.y+b.h+6&&a.y+a.h+6>b.y;
 function placeHeroTags(){const h1=$('#h1');if(!h1)return;const chs=[...h1.querySelectorAll('.ln .ch')],L=lineBoxes(chs.length?chs:[...h1.querySelectorAll('.ln')],h1);if(L.length<2)return;
  const [t1,t2,t3]=['.t1','.t2','.t3'].map(c=>h1.querySelector(c)),maxX=document.documentElement.clientWidth-h1.getBoundingClientRect().left-8,minX=8-h1.getBoundingClientRect().left,a=L[0],b=L[L.length-1];
+ if(innerWidth<=760){const w2=t2.offsetWidth,h2=t2.offsetHeight,w1=t1.offsetWidth,h1h=t1.offsetHeight,w3=t3.offsetWidth,h3=t3.offsetHeight;
+  put(t2,a.left+(a.right-a.left)/2-w2/2,a.top-h2-10);const y=b.bottom+14;let x1=b.left-6,x3=b.right-w3+6;
+  if(x1+w1+10>x3){x1=(b.left+b.right)/2-w1-6;x3=(b.left+b.right)/2+6}put(t1,Math.max(minX,x1),y);put(t3,Math.min(maxX-w3,x3),y+4);return}
  const w2=t2.offsetWidth,h2=t2.offsetHeight,x2=a.left+(a.right-a.left)*.44-w2/2,y2=a.top-h2*.7;put(t2,x2,y2);
  const w1=t1.offsetWidth,h1h=t1.offsetHeight;let x1=b.left-w1-16,y1=b.top+(b.bottom-b.top)*.4-h1h/2;if(x1<minX){x1=b.left;y1=b.bottom+10}put(t1,x1,y1);
  const w3=t3.offsetWidth,h3=t3.offsetHeight;let x3=b.right+16,y3=b.bottom-h3-(b.bottom-b.top)*.08;if(x3+w3>maxX){x3=b.right-w3;y3=b.bottom+10;if(hit({x:x3,y:y3,w:w3,h:h3},{x:x1,y:y1,w:w1,h:h1h}))y3+=h3+8}put(t3,x3,y3)}
@@ -1044,7 +1047,7 @@ function placeAboutTags(){const ab=$('#ab');if(!ab)return;const words=[...ab.chi
  const L=lineBoxes(words,ab),R=ab.getBoundingClientRect(),maxX=document.documentElement.clientWidth-R.left-8,minX=8-R.left,first=L[0],last=L[L.length-1],mid=L[Math.min(L.length-1,Math.floor(L.length/2))];
  const w1=t1.offsetWidth,h1=t1.offsetHeight;let x1=first.right+16,y1=first.top-h1*.2;if(x1+w1>maxX){x1=first.right-w1;y1=first.top-h1-10}put(t1,x1,y1);
  const w2=t2.offsetWidth,h2=t2.offsetHeight;let x2=mid.left-w2-18,y2=mid.top+(mid.bottom-mid.top-h2)/2;if(x2<minX){x2=first.left;y2=first.top-h2-10;if(hit({x:x2,y:y2,w:w2,h:h2},{x:x1,y:y1,w:w1,h:h1}))y2-=h2+8}put(t2,x2,y2);
- const w3=t3.offsetWidth,h3=t3.offsetHeight;let x3=last.right+16,y3=last.bottom-h3;if(x3+w3>maxX){x3=last.left+(last.right-last.left-w3)/2;y3=last.bottom+12}put(t3,x3,y3)}
+ const w3=t3.offsetWidth,h3=t3.offsetHeight;let x3=last.right+16,y3=last.bottom-h3;if(innerWidth<=760){x3=(R.width-w3)/2;y3=last.bottom+16;put(t3,x3,y3);return}if(x3+w3>maxX){x3=last.left+(last.right-last.left-w3)/2;y3=last.bottom+12}put(t3,x3,y3)}
 const placeTags=()=>{placeHeroTags();placeAboutTags()};
 placeTags();document.fonts&&document.fonts.ready.then(placeTags);setTimeout(placeTags,1800);
 {let tt;addEventListener('resize',()=>{clearTimeout(tt);tt=setTimeout(placeTags,150)})}
@@ -1184,5 +1187,19 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
 
 }
 </script>
+<style id="mobfix">
+/* mobile-only alignment (desktop untouched) */
+@media(max-width:760px){
+ .hero{padding-top:84px;padding-bottom:16px}
+ .hero h1{font-size:min(calc((100vw - 40px) / 6),118px);line-height:.84;padding:48px 16px 64px}
+ .hero h1 .ln{white-space:nowrap;padding-left:0}
+ .hero .tag{font-size:13px;padding:.6em 1.05em;translate:none!important}
+ .fan{--fw:clamp(124px,calc((100svh - 300px - 14vw) / 1.95),180px);height:calc(var(--fw) * 1.78 + 44px);margin-top:4px}
+ .ov h2 .ln:nth-child(even),.ov h2 .ln{padding-left:0}
+ .ov h2{font-size:clamp(50px,15vw,84px)}
+ .hello{margin:14px 0 0}
+ .about .tag{font-size:13px}
+}
+</style>
 </body>
 </html>
